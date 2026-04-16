@@ -1,0 +1,838 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2744;
+    --bordeaux: #7c1a2e;
+    --offwhite: #f5f0eb;
+    --black: #1a1a1a;
+    --gray: #6b6b6b;
+    --lightgray: #e8e4de;
+    --gold: #c9a84c;
+  }
+
+  body { font-family: 'Lato', sans-serif; background: transparent; color: var(--black); }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+
+  /* HEADER DO MÓDULO */
+  .module-header {
+    background: var(--navy);
+    color: white;
+    padding: 2rem 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-header::before {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--bordeaux);
+    opacity: 0.3;
+  }
+  .module-header::after {
+    content: '';
+    position: absolute;
+    right: 40px; top: 40px;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.2;
+  }
+  .module-tag {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .module-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+  }
+  .module-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+  .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--lightgray);
+  }
+  .tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--gray);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .tab.active { color: var(--bordeaux); border-bottom-color: var(--bordeaux); }
+  .tab:hover:not(.active) { color: var(--navy); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* SLIDE CARDS */
+  .slide-card {
+    border: 0.5px solid var(--lightgray);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: white;
+  }
+  .slide-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--offwhite);
+    border-bottom: 0.5px solid var(--lightgray);
+  }
+  .slide-number {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .slide-type {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bordeaux);
+  }
+  .slide-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+  }
+  .slide-body { padding: 1.25rem; }
+
+  .slide-content-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    min-height: 80px;
+  }
+  .slide-content-box .slide-big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+  .slide-content-box .slide-verse {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-style: italic;
+  }
+
+  .slide-bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .slide-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--black);
+    border-bottom: 0.5px solid var(--lightgray);
+  }
+  .slide-bullets li:last-child { border-bottom: none; }
+  .bullet-mark {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--bordeaux);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .slide-tip {
+    background: var(--offwhite);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 0.75rem;
+  }
+  .slide-tip strong { color: var(--navy); }
+
+  .dynamic-box {
+    background: #fff8ee;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-top: 0.75rem;
+  }
+  .dynamic-box .dyn-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 0.75rem; }
+  .col-card {
+    background: var(--offwhite);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .col-card .col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bordeaux);
+    margin-bottom: 6px;
+  }
+  .col-card ul { list-style: none; padding: 0; }
+  .col-card ul li { font-size: 12px; color: var(--black); padding: 2px 0; }
+  .col-card ul li::before { content: '→ '; color: var(--navy); font-weight: 700; }
+
+  /* BOOK SECTION */
+  .book-section {
+    border: 0.5px solid var(--lightgray);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    background: white;
+  }
+  .book-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--bordeaux);
+    color: white;
+    cursor: pointer;
+    justify-content: space-between;
+  }
+  .book-header-left { display: flex; align-items: center; gap: 12px; }
+  .book-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .book-title-text { font-size: 14px; font-weight: 700; }
+  .book-sub { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 1px; }
+  .chevron { font-size: 12px; transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+  .book-body { padding: 1.25rem; display: none; }
+  .book-body.open { display: block; }
+
+  .book-prose {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--black);
+    margin-bottom: 1rem;
+  }
+  .book-prose p { margin-bottom: 0.75rem; }
+
+  .highlight-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .highlight-box .hb-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .example-block {
+    background: #f0f4f8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0.75rem 0;
+    font-size: 13px;
+  }
+  .example-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.75rem 0; }
+  .vocab-item {
+    background: var(--offwhite);
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--navy);
+  }
+  .vocab-term { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .vocab-def { font-size: 12px; color: var(--gray); margin-top: 2px; line-height: 1.4; }
+
+  .checklist { list-style: none; padding: 0; margin: 0.75rem 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 0.5px solid var(--lightgray);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border-radius: 3px;
+    border: 1.5px solid var(--bordeaux);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--lightgray);
+    border-radius: 2px;
+    margin-top: 1.5rem;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--navy), var(--bordeaux));
+    border-radius: 2px;
+    width: 16.6%;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  @media (max-width: 600px) {
+    .two-col, .vocab-grid { grid-template-columns: 1fr; }
+    .module-title { font-size: 22px; }
+    .tab { padding: 8px 12px; font-size: 11px; }
+  }
+</style>
+
+<div class="container">
+
+  <div class="module-header">
+    <div class="module-tag">Pastoral de Comunicação · Mãe das Dores</div>
+    <div class="module-title">Módulo 1: Modo de Foto e Vídeo</div>
+    <div class="module-subtitle">Dominando as configurações do seu celular para registrar o sagrado</div>
+    <div class="module-meta">
+      <div class="meta-item"><div class="meta-dot"></div>60–75 minutos</div>
+      <div class="meta-item"><div class="meta-dot"></div>Presencial</div>
+      <div class="meta-item"><div class="meta-dot"></div>1 de 6 módulos</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('slides')">Slides</button>
+    <button class="tab" onclick="switchTab('book')">Book do Instrutor</button>
+    <button class="tab" onclick="switchTab('dinamicas')">Dinâmicas</button>
+  </div>
+
+  <!-- ===== SLIDES ===== -->
+  <div id="tab-slides" class="panel active">
+
+    <!-- SLIDE 1 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">1</div>
+        <div>
+          <div class="slide-type">Abertura</div>
+          <div class="slide-name">Capa do Módulo</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="slide-content-box">
+          <div class="slide-big-title">Módulo 1<br>Modo de Foto e Vídeo</div>
+          <div class="slide-verse">"A beleza é o esplendor do verdadeiro." — Santo Agostinho</div>
+        </div>
+        <div class="slide-tip"><strong>Nota:</strong> Deixar na tela enquanto os participantes chegam. Coloque uma música instrumental suave.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">2</div>
+        <div>
+          <div class="slide-type">Introdução</div>
+          <div class="slide-name">Por que isso importa?</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="slide-content-box" style="background: var(--bordeaux)">
+          <div class="slide-big-title">Seu celular é um instrumento de evangelização.</div>
+          <div class="slide-verse">Uma foto bem feita pode tocar um coração que nenhuma palavra alcançaria.</div>
+        </div>
+        <ul class="slide-bullets">
+          <li><div class="bullet-mark"></div>A PASCOM é a voz visual da nossa paróquia</li>
+          <li><div class="bullet-mark"></div>Cada foto postada representa Nossa Senhora das Dores</li>
+          <li><div class="bullet-mark"></div>Qualidade não é capricho — é respeito pelo sagrado</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">3</div>
+        <div>
+          <div class="slide-type">Conteúdo</div>
+          <div class="slide-name">Conhecendo sua câmera</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="col-card">
+            <div class="col-title">Android</div>
+            <ul>
+              <li>Modo Pro / Profissional</li>
+              <li>RAW (se disponível)</li>
+              <li>Proporção 4:3 vs 16:9</li>
+              <li>Estabilização ativa</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="col-title">iPhone</div>
+            <ul>
+              <li>Modo Foto vs Retrato</li>
+              <li>ProRAW (modelos Pro)</li>
+              <li>HDR ativado</li>
+              <li>Live Photo: quando usar</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slide-tip"><strong>Dica de apresentação:</strong> Peça que todos abram a câmera do celular agora.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">4</div>
+        <div>
+          <div class="slide-type">Conteúdo</div>
+          <div class="slide-name">As 3 configurações essenciais</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <ul class="slide-bullets">
+          <li><div class="bullet-mark"></div><span><strong>Resolução máxima:</strong> Sempre fotografe na maior resolução disponível</span></li>
+          <li><div class="bullet-mark"></div><span><strong>Grade/guia:</strong> Ative a grade de terços nas configurações da câmera</span></li>
+          <li><div class="bullet-mark"></div><span><strong>Foco e exposição separados:</strong> Toque longo na tela para travar o foco</span></li>
+        </ul>
+        <div class="dynamic-box">
+          <div class="dyn-label">Pratique agora</div>
+          Peça para todos ativarem a grade de terços no próprio celular. Quem não sabe, o colega do lado ajuda.
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">5</div>
+        <div>
+          <div class="slide-type">Conteúdo</div>
+          <div class="slide-name">Foto vs Vídeo: quando usar cada um</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="col-card">
+            <div class="col-title">Use a FOTO para</div>
+            <ul>
+              <li>Momentos de devoção</li>
+              <li>Rostos em oração</li>
+              <li>Detalhes de altar e imagens</li>
+              <li>Eventos e grupos</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <div class="col-title">Use o VÍDEO para</div>
+            <ul>
+              <li>Procissões e caminhadas</li>
+              <li>Testemunhos</li>
+              <li>Reels e stories</li>
+              <li>Pregações e partilhas</li>
+            </ul>
+          </div>
+        </div>
+        <div class="slide-tip"><strong>Regra de ouro:</strong> Na dúvida, fotografe primeiro — vídeo consome mais espaço e edição.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">6</div>
+        <div>
+          <div class="slide-type">Conteúdo</div>
+          <div class="slide-name">Configurações de vídeo</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <ul class="slide-bullets">
+          <li><div class="bullet-mark"></div><span><strong>Resolução mínima:</strong> 1080p (Full HD) — nunca menos que isso</span></li>
+          <li><div class="bullet-mark"></div><span><strong>Taxa de quadros:</strong> 30fps para o dia a dia; 60fps para procissões com movimento</span></li>
+          <li><div class="bullet-mark"></div><span><strong>Orientação:</strong> Horizontal (paisagem) para telas — vertical só para Reels/Stories</span></li>
+          <li><div class="bullet-mark"></div><span><strong>Estabilização:</strong> Segure com as duas mãos, cotovelos para dentro</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">7</div>
+        <div>
+          <div class="slide-type">Reflexão</div>
+          <div class="slide-name">O olhar como missão</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="slide-content-box">
+          <div class="slide-big-title">"Sejam luz do mundo."<br>— Mt 5,14</div>
+          <div class="slide-verse">Nossa câmera pode iluminar o que já é sagrado. O papel da PASCOM é revelar — não inventar.</div>
+        </div>
+        <div class="slide-tip"><strong>Momento de pausa:</strong> 2 minutos de silêncio e reflexão antes de encerrar o módulo.</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide-card">
+      <div class="slide-header">
+        <div class="slide-number">8</div>
+        <div>
+          <div class="slide-type">Encerramento</div>
+          <div class="slide-name">Resumo + Próximo módulo</div>
+        </div>
+      </div>
+      <div class="slide-body">
+        <ul class="slide-bullets">
+          <li><div class="bullet-mark"></div>Resolução máxima sempre ativada</li>
+          <li><div class="bullet-mark"></div>Grade de terços ligada</li>
+          <li><div class="bullet-mark"></div>Foco e exposição separados</li>
+          <li><div class="bullet-mark"></div>Foto e vídeo têm propósitos diferentes</li>
+          <li><div class="bullet-mark"></div>Vídeo: mínimo 1080p, horizotal para eventos</li>
+        </ul>
+        <div class="dynamic-box">
+          <div class="dyn-label">Tarefa até o próximo módulo</div>
+          Fotografar um detalhe da paróquia que normalmente passa despercebido. Trazer no próximo encontro para compartilhar.
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div class="progress-label">Módulo 1 de 6</div>
+  </div>
+
+  <!-- ===== BOOK DO INSTRUTOR ===== -->
+  <div id="tab-book" class="panel">
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)">
+        <div class="book-header-left">
+          <div class="book-icon">📖</div>
+          <div>
+            <div class="book-title-text">Introdução ao módulo</div>
+            <div class="book-sub">O que você precisa saber antes de apresentar</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p>Este módulo tem um objetivo simples: fazer com que cada participante saia sabendo <em>exatamente</em> como configurar a câmera do próprio celular para a missão da PASCOM. Muitas pessoas acham que "saber fotografar" é um dom — seu papel como instrutor é mostrar que é uma habilidade que se aprende, passo a passo.</p>
+          <p>A atmosfera deve ser descontraída. Rir das próprias fotos ruins faz parte. Use humor para quebrar o gelo, mas nunca deixe alguém constrangido por não saber algo.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Frase de abertura sugerida</div>
+          "Antes de começar: quem aqui já tirou uma foto bonita da missa e ficou orgulhoso? E quem já tirou uma foto horrível e ficou envergonhado? [pausa] Perfeito — vocês dois vão sair daqui iguais."
+        </div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)">
+        <div class="book-header-left">
+          <div class="book-icon">📷</div>
+          <div>
+            <div class="book-title-text">Slides 1–2 · Abertura e contexto</div>
+            <div class="book-sub">Por que a qualidade técnica é uma questão espiritual</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p>Antes de entrar em qualquer tecnicidade, é essencial que os participantes entendam <em>por que</em> isso importa. A PASCOM não é um clube de fotografia — é uma pastoral a serviço da evangelização. Isso muda tudo.</p>
+          <p>A frase de Santo Agostinho na capa ("A beleza é o esplendor do verdadeiro") não é apenas decorativa. A Igreja Católica tem uma tradição riquíssima de usar a beleza como caminho para Deus. Vitrais, mosaicos, ícones, música sacra — tudo isso foi criado para elevar o coração. Nós somos os herdeiros dessa tradição, agora com celulares nas mãos.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Aprofundamento para o instrutor</div>
+          O Papa Francisco, na Evangelii Gaudium, fala que "a beleza é uma via privilegiada para chegar ao Ser humano e fazê-lo descobrir o Bem". Quando uma foto da nossa paróquia é compartilhada e toca o coração de alguém que está longe da Igreja, isso é evangelização real. Uma foto desfocada ou escura prejudica essa missão.
+        </div>
+        <div class="example-block">
+          <div class="example-label">Exemplo concreto para usar</div>
+          "Imagina que alguém que não vai à missa há 10 anos vê no Instagram uma foto linda de uma missa de Páscoa aqui na Mãe das Dores. Aquilo pode ser o estímulo para ela voltar. Agora imagina a mesma cena, mas a foto é escura, tremida, com alguém cortado na borda. O efeito é completamente diferente."
+        </div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)">
+        <div class="book-header-left">
+          <div class="book-icon">⚙️</div>
+          <div>
+            <div class="book-title-text">Slides 3–4 · Câmera e configurações</div>
+            <div class="book-sub">O conteúdo técnico explicado com profundidade</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p><strong>Sobre a grade de terços:</strong> A regra dos terços é o princípio compositivo mais fundamental da fotografia. A câmera divide a tela em 9 partes iguais (3×3). Os pontos onde as linhas se cruzam são os chamados "pontos fortes" — naturalmente atraentes para o olho humano. Posicionar o rosto de uma pessoa ou o elemento principal nesses pontos cria uma composição instintivamente agradável.</p>
+          <p><strong>Por que resolução máxima?</strong> Uma foto em alta resolução pode ser usada em qualquer formato — impressa grande, postada, recortada. Uma foto em baixa resolução fica pixelada quando ampliada e não pode ser recuperada. O armazenamento hoje em dia é barato; uma boa foto, não.</p>
+          <p><strong>Foco e exposição separados (Android e iPhone):</strong> Quando você toca a tela para focar, a câmera também ajusta automaticamente a exposição (brilho) para aquele ponto. O problema é que às vezes o foco e a iluminação ideal estão em lugares diferentes. Ao segurar o dedo na tela por 1-2 segundos, você "trava" o foco e pode arrastar a exposição separadamente. Isso é especialmente útil em ambientes de liturgia, onde há velas, luzes coloridas e zonas de sombra.</p>
+        </div>
+        <div class="vocab-grid">
+          <div class="vocab-item">
+            <div class="vocab-term">Resolução</div>
+            <div class="vocab-def">Quantidade de pixels da imagem. Mais pixels = mais detalhe e flexibilidade.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Regra dos terços</div>
+            <div class="vocab-def">Dividir o frame em 9 partes e posicionar o sujeito nos cruzamentos.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Exposição</div>
+            <div class="vocab-def">Quantidade de luz que entra na foto. Alto = claro demais; baixo = escuro demais.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">RAW</div>
+            <div class="vocab-def">Formato de arquivo bruto, sem compressão. Dá mais controle na edição.</div>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Para quem já sabe fotografar</div>
+          Se o grupo tiver participantes mais avançados, aproveite para introduzir o conceito de modo manual (ISO, velocidade do obturador e abertura). Explique que o triângulo de exposição funciona como equilíbrio: mexer em uma variável exige ajustar as outras.
+        </div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)">
+        <div class="book-header-left">
+          <div class="book-icon">🎬</div>
+          <div>
+            <div class="book-title-text">Slides 5–6 · Foto vs Vídeo e configs de vídeo</div>
+            <div class="book-sub">Quando e como usar cada formato</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p><strong>A decisão foto vs vídeo é estratégica.</strong> Não é só uma questão de formato — é uma questão de intenção. Uma foto convida à contemplação; um vídeo convida à experiência. Ambos têm seu lugar na evangelização digital, mas precisam ser usados conscientemente.</p>
+          <p><strong>Sobre a orientação do vídeo:</strong> Este é um erro muito comum. Em eventos (missas, casamentos, eventos pastorais), o vídeo deve ser gravado na horizontal — porque será exibido em telas de computador, TVs, projetores. O vídeo vertical (Stories/Reels) é feito exclusivamente para conteúdo de redes sociais de consumo rápido, com formato vertical. Misturar os dois é um erro que parece pequeno mas comunica descuido.</p>
+          <p><strong>Sobre FPS (frames por segundo):</strong> 30fps é o padrão para o cotidiano. 60fps é ideal quando há muito movimento — procissões, bandeiras, crianças correndo. O 60fps pode ser desacelerado na edição para criar efeitos de câmera lenta, o que é muito bonito para momentos de devoção.</p>
+        </div>
+        <div class="example-block">
+          <div class="example-label">Analogia útil para o grupo</div>
+          "A foto é como um versículo bíblico: curto, direto, para contemplar. O vídeo é como uma parábola: você precisa acompanhar do começo ao fim para entender a mensagem completa."
+        </div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)">
+        <div class="book-header-left">
+          <div class="book-icon">✝️</div>
+          <div>
+            <div class="book-title-text">Slide 7 · Reflexão espiritual</div>
+            <div class="book-sub">Como conduzir o momento de pausa</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p>Cada módulo termina com um momento de enraizamento espiritual. Não é apêndice — é o coração do treinamento. Lembre ao grupo que toda habilidade técnica que aprendem aqui está a serviço de algo maior.</p>
+          <p>O versículo de Mateus 5,14 ("Sede a luz do mundo") foi escolhido porque conecta diretamente com o que fazemos: fotografia é literalmente trabalhar com a luz. A luz que captamos nas fotos da liturgia deve refletir a Luz que ilumina o mundo.</p>
+        </div>
+        <div class="highlight-box">
+          <div class="hb-label">Roteiro da reflexão (falar devagar)</div>
+          "Antes de encerrar, quero que pensemos juntos: quando olhamos pelo visor da câmera, estamos fazendo um ato de atenção. Estamos dizendo 'isso aqui merece ser visto'. Quando fotografamos a missa, o padre, os fiéis em oração... estamos afirmando que isso é sagrado, que isso tem valor, que isso precisa ser preservado e compartilhado. Nossa câmera é um instrumento de amor."
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== DINÂMICAS ===== -->
+  <div id="tab-dinamicas" class="panel">
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)" style="background: var(--navy)">
+        <div class="book-header-left">
+          <div class="book-icon">🎯</div>
+          <div>
+            <div class="book-title-text">Dinâmica 1 · "Foto cega"</div>
+            <div class="book-sub">Abertura · 10 min · Para todos os níveis</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p>Antes de qualquer explicação, peça que cada participante tire <em>agora</em> uma foto de algo no ambiente — do jeito que tirariam normalmente, sem pensar. Guarde as fotos. No final do módulo, vocês vão comparar com uma foto tirada usando as técnicas aprendidas. O contraste visual é o melhor argumento possível.</p>
+        </div>
+        <ul class="checklist">
+          <li><div class="check-box"></div>Todos fotografam um mesmo objeto ou cena (pode ser o altar, uma vela, uma janela)</li>
+          <li><div class="check-box"></div>Não compartilham com ninguém ainda</li>
+          <li><div class="check-box"></div>No encerramento do módulo: fotografam a mesma cena com as configurações corretas</li>
+          <li><div class="check-box"></div>Mostram as duas lado a lado no grupo</li>
+        </ul>
+        <div class="dynamic-box">
+          <div class="dyn-label">Por que funciona</div>
+          Aprender fazendo e vendo a diferença concreta é muito mais eficaz do que qualquer explicação teórica.
+        </div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)" style="background: var(--navy)">
+        <div class="book-header-left">
+          <div class="book-icon">🏆</div>
+          <div>
+            <div class="book-title-text">Dinâmica 2 · "Caça às configurações"</div>
+            <div class="book-sub">Durante o conteúdo · 15 min · Em duplas</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p>Forme duplas (de preferência um mais experiente com um iniciante). Cada dupla deve, em 10 minutos, encontrar e ativar no celular: a grade de terços, a resolução máxima, e testar o foco e exposição separados. A dupla que terminar primeiro explica para o grupo como encontrou no próprio aparelho.</p>
+          <p>Isso serve um duplo propósito: o mais experiente ensina e fixa o conhecimento, e o iniciante aprende de forma contextualizada.</p>
+        </div>
+        <div class="dynamic-box">
+          <div class="dyn-label">Variação para grupos grandes</div>
+          Se o grupo tiver mais de 12 pessoas, divida em grupos de 3 e estabeleça um prêmio simbólico para o grupo que terminar primeiro (pode ser um santinho, um elogio público, qualquer coisa simples).
+        </div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <div class="book-header" onclick="toggleBook(this)" style="background: var(--navy)">
+        <div class="book-header-left">
+          <div class="book-icon">💬</div>
+          <div>
+            <div class="book-title-text">Dinâmica 3 · "Foto ou vídeo?"</div>
+            <div class="book-sub">Fixação · 5 min · Todo o grupo</div>
+          </div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="book-body">
+        <div class="book-prose">
+          <p>O instrutor descreve situações da vida da paróquia e o grupo responde em voz alta: "FOTO!" ou "VÍDEO!". É rápido, divertido e fixa bem a distinção entre os formatos.</p>
+        </div>
+        <ul class="checklist">
+          <li><div class="check-box"></div>"Momento da consagração durante a missa" → FOTO</li>
+          <li><div class="check-box"></div>"Procissão de Corpus Christi pela rua" → VÍDEO</li>
+          <li><div class="check-box"></div>"Criança recebendo a primeira comunhão" → FOTO (+ vídeo opcional)</li>
+          <li><div class="check-box"></div>"Testemunho de conversão no retiro" → VÍDEO</li>
+          <li><div class="check-box"></div>"Decoração do altar para o Natal" → FOTO</li>
+          <li><div class="check-box"></div>"Grupo de jovens ensaiando a cantoria" → VÍDEO</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleBook(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+</script>
